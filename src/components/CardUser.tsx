@@ -6,7 +6,7 @@ const CardUser = ({ userData }: { userData: ApiResponse }) => {
     <>
       <div className="bg-[#f2f8f9] px-5 py-3.5">
         {userData.people.map((person) => (
-          <div key={person.name} className="flex items-center gap-6">
+          <div key={person.name} className="flex flex-col md:flex-row items-center md:items-start gap-4 md:gap-6">
             <div className="relative w-[119px] h-[119px]">
               <img src={avatar} alt="avatar" className="w-full h-full" />
               <span className="absolute inset-0 flex items-center justify-center text-6xl text-white font-light">

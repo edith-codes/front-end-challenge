@@ -4,26 +4,26 @@ import Logo_Capacitate from "../assets/Logo_Capacitate_White.png";
 const Navbar = () => {
   return (
     <header className="fixed top-0 w-full bg-white shadow-sm z-10 mb-3 max-h-16">
-      <div className="max-w-7xl mx-auto flex items-center justify-between py-1.5">
-        <div className="flex items-center gap-4">
+      <div className="max-w-7xl mx-auto px-4 md:px-6 flex items-center justify-between py-1.5">
+        <div className="flex items-center gap-2 md:gap-4">
           <img
             src={LogoAprende}
             alt="Aprende"
-            className="h-10 object-contain"
+            className="h-8 md:h-10 object-contain"
           />
           <img
             src={Logo_Capacitate}
             alt="Capacítate para el empleo"
-            className="h-10 object-contain"
+            className="h-8 md:h-10 object-contain"
           />
         </div>
 
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-3 md:gap-4">
           <div>
-            <span className="text-gray-500 font-sans">Mis Avances</span>
+            <span className="text-gray-500 font-sans md:block">Mis Avances</span>
           </div>
           <div>
-            <span className="text-gray-500">Ayuda</span>
+            <span className="text-gray-500  md:block">Ayuda</span>
           </div>
           <div className="relative cursor-pointer">
             <svg

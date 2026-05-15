@@ -10,7 +10,7 @@ const PrincipalPage = () => {
   if (!data) return null;
 
   return (
-    <div className="px-12">
+    <div className="px-4 md:px-12">
       <CardUser userData={data} />
       <CardCourse userData={data} />
     </div>

@@ -7,7 +7,7 @@ import GooglePlay from "../assets/GooglePlay_White.png";
 const Footer = () => {
   return (
     <footer className="bg-[#1a7a7a] text-white px-10 py-8">
-      <div className="max-w-7xl mx-auto grid grid-cols-4 gap-8">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
         <div className="flex flex-col gap-2">
           <h4 className="font-bold text-base mb-1">Legales</h4>
           <a href="#" className="text-sm font-semibold hover:underline">
