@@ -1,73 +1,60 @@
-# React + TypeScript + Vite
+Front-end Challenge — Capacítate para el Empleo
+Reto técnico que consiste en consumir una API REST y mostrar la información de cursos de un usuario, replicando los estilos del sitio capacitateparaelempleo.org.
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Tecnologías utilizadas
 
-Currently, two official plugins are available:
+React 19 — biblioteca principal para construcción de UI
+TypeScript — tipado estático para mayor robustez y mantenibilidad
+Vite — bundler y entorno de desarrollo
+Tailwind CSS — estilos utilitarios para replicar el diseño del sitio
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Requisitos previos
 
-## React Compiler
+Node.js >= 18
+npm >= 9
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Pasos de ejecución
+bash# 1. Clonar el repositorio
+git clone https://github.com/edith-codes/front-end-challenge.git
+cd front-end-challenge
 
-## Expanding the ESLint configuration
+# 2. Instalar dependencias
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+npm install
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+# 3. Iniciar el servidor de desarrollo
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+npm run dev
+La aplicación estará disponible en http://localhost:3000 o puerto que se encuentre desocupado en tu equipo
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+Estructura del proyecto
+src/
+├── assets/ # Imágenes y recursos estáticos
+├── components/ # Componentes reutilizables (Navbar, Footer, CardUser, CardCourse)
+├── hooks/ # Custom hooks (useCoursesData)
+├── pages/ # Página principal (PrincipalPage)
+├── services/ # Consumo de API (ApiService)
+└── types/ # Interfaces TypeScript (TypeApi)
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Decisiones técnicas
+Custom Hook useCoursesData
+Se centralizó la lógica de fetching en un custom hook reutilizable que expone data, loading y error. Esto permite que cualquier componente consuma los datos sin duplicar lógica ni mezclar responsabilidades.
+Tipado con interfaces TypeScript
+Se modeló la respuesta completa de la API con interfaces anidadas (ApiResponse, Inscriptions, Course, Sector, People), lo que garantiza autocompletado y detección de errores en tiempo de compilación.
+Separación de componentes
+Se separó la información del usuario (CardUser) de la lista de cursos (CardCourse) para mantener componentes con una sola responsabilidad y facilitar futuras extensiones.
+Tailwind CSS con valores personalizados
+Se utilizaron colores del sitio original mediante valores arbitrarios de Tailwind (bg-[#19AAA3], text-[#1a7a7a]) para mantener fidelidad visual sin necesidad de configuración adicional.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Áreas de mejora
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+Manejo de errores en UI — mostrar mensajes de error más descriptivos al usuario cuando falla la API.
+Paginación o scroll infinito — el usuario puede tener muchos cursos; convendría paginar la lista.
+Skeleton loaders — reemplazar el texto "Cargando..." por skeletons que imiten el layout real.
+Responsive - coloque media queries pero podria mejorar esa parte.
+
+Notas Adicionales
+
+Detecte un bug en la parte de Vistos recientemente, se agrupan los cursos.
+
+![alt text](image.png)
